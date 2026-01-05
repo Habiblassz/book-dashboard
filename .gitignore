@@ -1,0 +1,55 @@
+# ----------------------
+# 1. Dependencies & Logs
+# ----------------------
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ----------------------
+# 2. Build Outputs (Backend & Frontend)
+# ----------------------
+# Ignores 'dist' in any subfolder (backend/dist, frontend/dist)
+dist/
+dist-ssr/
+*.tsbuildinfo
+build/
+
+# ----------------------
+# 3. Environment & Secrets (CRITICAL)
+# ----------------------
+.env
+.env.local
+.env.*.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# ----------------------
+# 4. Database (SQLite)
+# ----------------------
+*.db
+*.db-journal
+# Keep migrations! Do not ignore prisma/migrations
+
+# ----------------------
+# 5. IDE & Editor Files
+# ----------------------
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# ----------------------
+# 6. Testing & Misc
+# ----------------------
+coverage/
+.nyc_output/
+test-results/
