@@ -7,6 +7,7 @@ import { UpdateBookInput } from './dto/update-book.input';
 import { GqlAuthGuard } from '../auth/gql-auth.guard';
 
 @Resolver(() => Book)
+// We use the GqlAuthGuard here to ensure only authenticated 'admins' can modify the library content.
 @UseGuards(GqlAuthGuard)
 export class BooksResolver {
   constructor(private readonly booksService: BooksService) {}

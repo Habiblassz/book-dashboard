@@ -20,6 +20,10 @@ const AuthorizedApolloProvider = ({
 }) => {
 	const { getAccessTokenSilently, isAuthenticated } = useAuth0();
 
+	// We use useMemo to recreate the client only when auth state changes.
+	// This setup intercepts every GraphQL request to inject the Authorization header
+	// if the user is logged in.
+
 	const client = useMemo(() => {
 		const httpLink = createHttpLink({
 			uri: import.meta.env.VITE_API_URL || "http://localhost:3000/graphql",

@@ -7,6 +7,8 @@ import { passportJwtSecret } from 'jwks-rsa';
 export class JwtStrategy extends PassportStrategy(Strategy) {
   constructor() {
     super({
+      // We use JWKS (JSON Web Key Set) to validate the token's signature dynamically.
+      // This ensures that only tokens actually issued by our Auth0 domain are accepted.
       secretOrKeyProvider: passportJwtSecret({
         cache: true,
         rateLimit: true,
@@ -22,6 +24,8 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
     });
   }
 
+  // Once the token is validated, this payload is attached to the Request object
+  // so we can access user details in our Resolvers.
   validate(payload: unknown): unknown {
     return payload;
   }

@@ -31,6 +31,7 @@ build/
 # ----------------------
 *.db
 *.db-journal
+#Note on Database: Per best practices, the SQLite binary file (dev.db) is gitignored to prevent version control conflicts. Please run npx prisma migrate dev locally to generate the database file.
 # Keep migrations! Do not ignore prisma/migrations
 
 # ----------------------
